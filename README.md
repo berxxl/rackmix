@@ -1,23 +1,26 @@
 # rackmix
 
-A headless stage box for bands that play to backing tracks with a digital mixer.
+A headless companion box for digital mixers that offer OSC control and multichannel USB audio, such as the Behringer XR18.
 
 > **Status:** concept. There is no code yet.
 
 ## What it does
 
-A small fanless computer sits in the rack, wired to the mixer by USB and Ethernet. It starts with the rack's power, needs no screen and no internet, and survives being switched off at any time.
+A small fanless computer sits in the rack, wired to the mixer by USB and Ethernet. It starts with the rack's power, needs no screen and no internet, and survives being switched off at any time. Everything is controlled from a browser on a phone, tablet or laptop. No app needs to be installed.
 
-- **Playback:** click, spoken cues and stems go to the mixer over USB, one channel each. Mixing stays on the desk.
-- **Live view for the whole band:** everyone opens a browser on their own phone or tablet and sees bar, beat, current and next chord, section and the next lyric line, in time with the click (target: within 20 ms).
-- **Mixer automation:** marks in the song trigger changes on the desk over OSC, such as raising the guitar during a solo, turning the vocal delay on for a few lines, or keeping the reverb on only while a song is playing.
-- **Simpler mixer setup:** common configuration tasks on the mixer, without clicking through the mixer's own editor.
+Each use case works on its own. Use only the ones you need.
+
+- **Mixer control in the browser:** set up and control the mixer from any browser, with no app to install. Common tasks take fewer steps than in the mixer's own editor app.
+- **Multitrack recording:** record every input channel of the mixer over USB with one tap, for example a whole rehearsal or gig.
+- **Backing tracks and cues:** click, spoken cues and stems go to the mixer over USB, one channel each. Mixing stays on the desk.
+- **Live view for the whole band:** while tracks play, everyone sees bar, beat, current and next chord, section and the next lyric line in the browser of their own phone or tablet, in time with the click (target: within 20 ms).
+- **Mixer automation:** marks in a song trigger changes on the desk over OSC, such as raising the guitar during a solo, turning the vocal delay on for a few lines, or keeping the reverb on only while a song is playing.
 
 ## Principles
 
 - **Audio never goes over the network.** If the Wi-Fi drops, the show goes on.
-- **Events, not a position stream.** The box sends "song 7 starts at time T"; each device syncs its clock and computes the position itself.
-- **Read-only system.** Shows are imported from a USB stick into a new folder and switched over atomically.
+- **Events, not a position stream.** The box sends "song 7 starts at time T"; each browser on a phone or tablet syncs its clock with the box and computes the position itself.
+- **Read-only system.** Only imports and recordings write, each to its own place. Shows are imported from a USB stick into a new folder and switched over atomically.
 - **The desk has the last word.** Automation never blocks playback, and anyone at the mixer can override it.
 - **Intents, not mixer commands.** A show says "lead guitar +4 dB", not an OSC address. A mixer adapter maps roles to channels and effects.
 

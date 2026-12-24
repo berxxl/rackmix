@@ -37,7 +37,26 @@ A show is one self-contained file in an open format, described by a JSON Schema.
 
 ## Hardware
 
-The reference box is a used Dell Wyse 5070 (fanless, x86-64) with an M.2 SATA SSD, running Debian. An optional ESP32 status display on the rack front shows QR codes for the Wi-Fi and the web UI, plus status and warnings.
+rackmix targets two kinds of box: a Raspberry Pi and small fanless x86-64 PCs. The x86 reference is a used Dell Wyse 5070 with an M.2 SATA SSD, running Debian. An optional ESP32 status display on the rack front shows QR codes for the Wi-Fi and the web UI, plus status and warnings.
+
+## Installation
+
+rackmix is meant for musicians, not for system administrators. The plan:
+
+- **Ready-made images** for the Raspberry Pi and for x86-64 boxes such as the Wyse 5070: flash the image, plug in the mixer, open the browser.
+- **Setup scripts** in this repo build those images. They install and configure the audio stack (JACK or PipeWire), the services, the read-only system and the stage Wi-Fi. Advanced users can run them on a plain Debian system.
+
+## How this project is built
+
+rackmix is implemented with AI. The code is written with [Claude Code](https://claude.com/claude-code), and a human maintainer decides what gets built and reviews every change.
+
+Development is spec-driven with [OpenSpec](https://github.com/Fission-AI/OpenSpec):
+
+1. Every feature starts as a change proposal in [`openspec/changes/`](openspec/changes/): proposal, specs, design and tasks.
+2. The implementation follows the tasks and keeps code and specs in sync.
+3. When a change is done, its specs move to [`openspec/specs/`](openspec/specs/), which describe how rackmix behaves today.
+
+[CLAUDE.md](CLAUDE.md) holds the conventions for AI agents and humans alike. To contribute, start with a change proposal rather than code, with or without an AI assistant.
 
 ## Related projects
 

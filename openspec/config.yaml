@@ -1,0 +1,61 @@
+schema: spec-driven
+
+context: |
+  Language: English
+  All artifacts must be written in English.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Product: rackmix. An open-source (GPL-3.0-or-later), headless companion box for digital mixers
+  that offer OSC control and multichannel USB audio. First mixer: Behringer XR18 (X Air series);
+  X32/M32 and others follow as adapters. The box sits in the rack, needs no screen and no internet,
+  and survives power loss at any time. Everything is used from a browser on a phone, tablet or laptop.
+
+  Users: musicians without a software background. Installation is flashing a ready-made image
+  (Raspberry Pi and x86-64, reference Dell Wyse 5070); no terminal for normal use.
+
+  Use cases, each usable on its own: mixer control and simpler setup in the browser; multitrack
+  recording of all mixer channels over USB; backing tracks and spoken cues over USB; a live view for
+  the band (bar, beat, chords, section, lyrics) in each musician's browser, within 20 ms of the click;
+  mixer automation over OSC triggered by marks in a song (e.g. guitar louder during a solo).
+
+  Architecture:
+  - Python 3.12 with uv for all programs; React + TypeScript for the web UI.
+  - Mixer adapters are Python plugins (entry points). The core speaks in roles and intents;
+    adapters map them to channels, effects and OSC addresses.
+  - Audio stack JACK or PipeWire (to be decided); playback and recording in their own processes.
+  - Image build and setup scripts in the repo install system packages, the audio stack, systemd
+    services, a read-only root file system and the stage Wi-Fi.
+  - A show is one self-contained stage file in an open format described by a JSON Schema.
+
+  Hard constraints:
+  - Audio never goes over the network. Playback has priority over everything else.
+  - Read-only system; only imports and recordings write. Imports switch over atomically.
+  - Tests run without a mixer (fake OSC server, fake audio device).
+  - No mixer brand names in project, package or module names (trademarks of Music Tribe).
+  - Keep it minimal: no options or abstractions the specs do not ask for.
+
+  Glossary: stage file (one show: songs, tracks, chords, lyrics, marks), adapter (plugin for one
+  mixer family), role (named function such as lead guitar or vocal delay, mapped by the adapter),
+  mark (a point or range in a song that triggers a mixer change), stem, click, cue.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

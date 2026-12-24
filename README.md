@@ -42,7 +42,7 @@ The reference box is a used Dell Wyse 5070 (fanless, x86-64) with an M.2 SATA SS
 
 ## License
 
-Not decided yet.
+rackmix is free software under the [GNU General Public License v3.0 or later](LICENSE) (`GPL-3.0-or-later`).
 
 ---
 
